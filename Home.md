@@ -1,4 +1,24 @@
 # PHP-EasySQL-Library
+## Database Connection
+Before executing any SQL commands to the database, you need to establish a connection between the Web server to the SQL database server.
+```
+$db = DB::create(
+        array(
+            'type' => 'pdo', // Optional [Defaults: PDO]
+            'sql_ip' => '127.0.0.1', // Required
+            'sql_port' => 3306, // Required
+            'sql_user' => 'root', // Required
+            'sql_pass' => '', // Required
+            'sql_db' => 'easySQLLib' // Optional
+        ),
+        true
+    );
+```
+>>  Parameters: 
+> * array SQL_DATA - This array informs the library, how to connect to the database.
+> * bool SQL_AUTO_CREATE - If this is enabled, the schema of what ever you called the database will be created, otherwise, if it is disabled then this will not happen. [Defaults: False]
+>>  Returns => DB Class
+
 ## Executing SQL
 ### Query
 When executing a Query command, this uses `?` for values. This helps security against SQL Injection.
